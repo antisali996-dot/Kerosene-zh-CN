@@ -1,3 +1,49 @@
+# Kerosene v0.9.2-alpha 全界面深度简体中文汉化版
+
+基于上游 [ACDevkit/Kerosene `v0.9.2-alpha`](https://github.com/ACDevkit/Kerosene/releases/tag/v0.9.2-alpha)（MIT License）制作的全界面简体中文汉化版，面向 **《GTA VI》Xbox Series v1.0.2.1** PC 兼容层（**VODKA / Doomsday / VIctory / Darner / Larp(CNF) / Ocean Drive**），**仅限离线单机剧情模式使用**。
+
+> 搭配简体中文深度优化启动器使用效果更佳：[antisali996-dot/vodka-zh-cn](https://github.com/antisali996-dot/vodka-zh-cn)
+
+---
+
+## 一、汉化覆盖范围
+- **全界面词库**：`src/zh_cn.cpp` 内置 **1,173 条精确映射 + 38 条多行前缀规则 + 动态前缀规则**，并通过自动化脚本 100% 校验所有 `printf` 格式占位符顺序。
+- **主菜单与全部子菜单**：55 个菜单标题、378 个条目名、**304 条底部功能说明**、全部下拉选项、168 种天气名称与分类、16 类载具分组、9 类行人分组、12 类武器分组、6 种主题配色与保镖预设。
+- **游戏内通知与输入框**：全部 **161 条** `util::notify` / `util::toast` 左下角弹窗与 12 条文本输入提示。
+- **全悬浮 HUD 与中文字宽修复**：穿墙飞行底栏、自由镜头底栏、车速表（`极速`）、视觉 ESP 分类标签（含敌对标识）、标记点及右上角信息面板（坐标/朝向/速度/时间/帧率/通缉/计数），并绕过仅支持 ASCII 的 Pricedown PNG 标题改用 DirectWrite 清晰渲染中文。
+- **全武器与官方中文衣柜**：
+  - **289 / 289（100%）** 武器与弹药名称（`data/weapons.txt` 与内置默认表，保留原哈希）；
+  - **6,175 / 6,311（97.8%）** 服装条目使用 Rockstar 官方 `zh-CN` 译名按哈希精确映射（43/43 分类完整汉化）。
+- *说明*：底层载具模型代码名、行人模型代码名与原始地标代号保留英文原文，以便按原名精确检索与生成。
+
+## 二、安装指南（重要避坑！）
+
+### 1. VODKA / Doomsday 用户（推荐）
+1. 先从官方 [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook/releases) 下载 `ViceHook.dll`，放入 `<VODKA目录>\mods\`。
+2. 从本仓库 [Releases](https://github.com/antisali996-dot/Kerosene-zh-CN/releases/latest) 下载 `Kerosene-v0.9.2-alpha-zh-CN.zip`，将其中的 **`Kerosene.asi`** 和 **`Kerosene\`** 文件夹解压放入 `<VODKA目录>\mods\`（升级时不要覆盖你原有的 `mods\Kerosene\settings.ini`、`outfits.ini`、`state.ini`）。
+3. **严禁放 `xinput1_4.dll`**：`vodka.exe` 会原生加载 `mods\ViceHook.dll` 并由其加载 `.asi`，在 VODKA 根目录放置 `xinput1_4.dll` 会导致双重 Hook 冲突崩溃！
+4. 进游戏后按 **`F5`**（或手柄 `RB + 十字键左`）呼出中文菜单（可在 `菜单设置 -> 快捷键` 中自定义）。
+
+### 2. VIctory / Darner / Larp (CNF) 用户
+- 先按原版 Kerosene 教程放好对应兼容层的 `ViceHook.dll`（Larp 旧版需要 `bin\xinput1_4.dll`），再用本仓库的 `Kerosene.asi` 和 `Kerosene\weapons.txt` 覆盖替换即可。
+- 默认菜单热键：VIctory 为 `F7`、Darner 为 `F6`、Larp / VODKA 为 `F5`。
+
+## 三、从源码自行编译（Windows x64 / MSVC）
+打开 **Visual Studio 2022 x64 Native Tools Command Prompt**，进入仓库根目录执行：
+```bat
+cl /nologo /MP /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /D_CRT_SECURE_NO_WARNINGS /Isdk\vicehook\inc /Isrc /c /Fobuild\ src\*.cpp
+link /nologo /DLL /OUT:build\Kerosene.asi build\*.obj build\ViceHook.lib user32.lib gdi32.lib
+```
+> 需先按原仓库 `build.bat` 生成一次 `build\ViceHook.lib`（由 `sdk\vicehook\inc` 导出表生成）。
+
+## 四、许可与鸣谢
+- 本仓库沿用上游 [ACDevkit/Kerosene](https://github.com/ACDevkit/Kerosene) 的 [**MIT License**](LICENSE)。
+- 服装官方中文译名映射参考自开源存档工具 [NotHGM/save-garage](https://github.com/NotHGM/save-garage) 公开的多语言词典。
+
+---
+
+## Upstream README
+
 # Kerosene v0.9.2-alpha
 
 <img width="2560" height="1369" alt="darner v2026 12 02 03-test_5KqHjylS3Q" src="https://github.com/user-attachments/assets/b0f86cd1-7500-45b1-8f2f-5f3111240581" />

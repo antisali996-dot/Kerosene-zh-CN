@@ -74,9 +74,9 @@ void uiMain() {
     util::log("v%s ready (game %u, ViceHook %06X, %s): %s opens the menu", KEROSENE_VERSION_STRING, ver, getHookVersion(),
               ui::layerName(), key.c_str());
     if (ver != KEROSENE_GAME_BUILD)
-        util::toast("Kerosene v%s: untested game build %u (made for " KEROSENE_GAME_BUILD_STR ")", KEROSENE_VERSION_STRING, ver);
+        util::toast("Kerosene v%s 汉化版: 未测试的游戏版本 %u (目标版本 " KEROSENE_GAME_BUILD_STR ")", KEROSENE_VERSION_STRING, ver);
     else
-        util::toast("Kerosene v%s ready: %s opens the menu (pad: RB + d-pad left)", KEROSENE_VERSION_STRING, key.c_str());
+        util::toast("Kerosene v%s 汉化版已就绪: 按 %s 打开菜单 (手柄: RB + 十字键左)", KEROSENE_VERSION_STRING, key.c_str());
 
     bool recovered = false;
     double last = util::now();

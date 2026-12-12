@@ -1,5 +1,6 @@
 // Kerosene - utilities: strings, hashing, paths, ini files, logging.
 #include "kerosene.h"
+#include "zh_cn.h"
 #include <xinput.h>
 
 #include <algorithm>
@@ -28,10 +29,11 @@ void log(const char* f, ...) {
 }
 
 void notify(const char* f, ...) {
-    char buf[512];
+    char buf[1024];
+    std::string tf = zh::tr(f ? f : "");
     va_list ap;
     va_start(ap, f);
-    vsnprintf(buf, sizeof(buf), f, ap);
+    vsnprintf(buf, sizeof(buf), tf.c_str(), ap);
     va_end(ap);
     logLine((std::string("[Kerosene] ") + buf).c_str());
     if (!ui::settings.cleanMode) showNotification(buf);
@@ -39,10 +41,11 @@ void notify(const char* f, ...) {
 
 void toast(const char* f, ...) {
     if (ui::settings.cleanMode) return;
-    char buf[512];
+    char buf[1024];
+    std::string tf = zh::tr(f ? f : "");
     va_list ap;
     va_start(ap, f);
-    vsnprintf(buf, sizeof(buf), f, ap);
+    vsnprintf(buf, sizeof(buf), tf.c_str(), ap);
     va_end(ap);
     showNotification(buf);
 }

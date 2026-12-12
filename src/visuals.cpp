@@ -24,6 +24,7 @@
 // Settings: settings.ini, keys vis_*.
 #include "core.h"
 #include "engine.h"
+#include "zh_cn.h"
 
 #include <algorithm>
 #include <map>
@@ -428,7 +429,14 @@ uint32_t alpha(uint32_t c, float a) {
 }
 float baseAlpha() { return float(S.opacity) / 100.f; }
 float textSize() { return kTextSizes[S.textSize]; }
-float textW(const std::string& s, float size) { return float(util::utf8Len(s)) * size * 0.56f / ui::winAspect(); }
+float textW(const std::string& s, float size) {
+    float units = 0.f;
+    for (unsigned char c : s) {
+        if ((c & 0xC0) == 0x80) continue;
+        units += (c >= 0x80) ? 1.05f : 0.56f;
+    }
+    return units * size / ui::winAspect();
+}
 
 void label(const std::string& s, float x, float cy, uint32_t c, float a) {
     if (s.empty()) return;
@@ -538,7 +546,7 @@ void drawPeds(Vec3 me) {
         // One label line (text is the overlay's costliest item): "Police  34 m", the model name on a second line.
         const float line = textSize() * 1.15f;
         std::string top;
-        if (S.pedType) top = e.hostile ? std::string(kPedCatNames[e.cat]) + " (hostile)" : kPedCatNames[e.cat];
+        if (S.pedType) top = e.hostile ? zh::tr(kPedCatNames[e.cat]) + " (敌对)" : zh::tr(kPedCatNames[e.cat]);
         if (S.pedDistance) top += (top.empty() ? "" : "  ") + metres(d);
         float ty = y - line * 0.6f;
         if (!top.empty()) { label(top, x + w * 0.5f, ty, c, a); ty -= line; }
@@ -598,10 +606,10 @@ void drawWaypoint(Vec3 me) {
             const float half = ui::PX(float(8 - std::abs(r)));
             ui::rect(sx - half, sy + ui::PY(float(r)), half * 2.f, ui::PY(1), alpha(r == -7 || r == 7 ? 0x000000FF : c, a));
         }
-        label("Waypoint", sx, sy - ui::PY(16), c, a);
+        label("标记点", sx, sy - ui::PY(16), c, a);
         if (S.wpDistance) label(metres(d), sx, sy + ui::PY(18), c, a);
     } else if (S.wpArrow) {
-        edgeArrow(w, c, a, S.wpDistance ? "Waypoint " + metres(d) : "Waypoint");
+        edgeArrow(w, c, a, S.wpDistance ? "标记点 " + metres(d) : "标记点");
     }
 }
 
@@ -979,34 +987,34 @@ void mmSync(double now) {
 }
 
 const char* compass(float deg) {  // GTA heading: 0 north, counter-clockwise
-    static const char* const k[] = {"N", "NW", "W", "SW", "S", "SE", "E", "NE"};
+    static const char* const k[] = {"北", "西北", "西", "西南", "南", "东南", "东", "东北"};
     return k[int(std::fmod(deg + 22.5f + 360.f, 360.f) / 45.f) % 8];
 }
 
 void drawInfo(Vec3 me, const Handle& player) {
     std::vector<std::string> lines;
-    if (S.infoCoords) lines.push_back(util::fmt("X %.1f  Y %.1f  Z %.1f", me.x, me.y, me.z));
+    if (S.infoCoords) lines.push_back(util::fmt("坐标 X %.1f  Y %.1f  Z %.1f", me.x, me.y, me.z));
     if (S.infoHeading) {
         const float deg = std::fmod(ent::heading(player) * 57.29578f + 360.f, 360.f);
-        lines.push_back(util::fmt("Heading %.0f° %s", deg, compass(deg)));
+        lines.push_back(util::fmt("朝向 %.0f° %s", deg, compass(deg)));
     }
     if (S.infoSpeed) {
         const Handle v = engine::world::playerVehicle();
         const float mps = ent::speed(v.valid() ? v : player);
-        lines.push_back(util::fmt("Speed %.0f %s", mps * (S.infoUnits == 0 ? 2.2369363f : 3.6f), kUnitNames[S.infoUnits]));
+        lines.push_back(util::fmt("速度 %.0f %s", mps * (S.infoUnits == 0 ? 2.2369363f : 3.6f), kUnitNames[S.infoUnits]));
     }
     if (S.infoTime) {
         int hh = 0, mm = 0;
         engine::world::clock(&hh, &mm);
-        lines.push_back(util::fmt("Time %02d:%02d", hh, mm));
+        lines.push_back(util::fmt("时间 %02d:%02d", hh, mm));
     }
-    if (S.infoFps) lines.push_back(util::fmt("FPS %.0f", g_fps));
-    if (S.infoWanted) lines.push_back(util::fmt("Wanted %d", engine::world::wantedLevel()));
+    if (S.infoFps) lines.push_back(util::fmt("帧率 %.0f FPS", g_fps));
+    if (S.infoWanted) lines.push_back(util::fmt("通缉 %d 星", engine::world::wantedLevel()));
     if (S.infoCounts) {
         int p = 0, v = 0;
         for (const PedEntry& e : g_peds) p += e.d <= float(S.pedDist);
         for (const VehEntry& e : g_vehs) v += e.d <= float(S.vehDist);
-        lines.push_back(util::fmt("Peds %d  Vehicles %d", p, v));
+        lines.push_back(util::fmt("行人 %d  载具 %d", p, v));
     }
     if (lines.empty()) return;
     const float size = textSize(), line = size * 1.35f, pad = ui::PY(8);

@@ -40,7 +40,7 @@ constexpr Language kLanguages[] = {
     {"ru-RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9"},  // Русский
     {"tr-TR", "T\xC3\xBCrk\xC3\xA7" "e"},                                   // Türkçe
 };
-std::string g_language = "en-US";
+std::string g_language = "zh-CN";
 std::map<std::string, std::string> g_active;  // the selected language's entries; empty for English
 
 uint64_t fnv1a(std::string_view s) {
@@ -152,7 +152,7 @@ bool setLanguage(const std::string& requested) {
 bool load() {
     util::Ini settings;
     settings.load(util::dataDir() + L"settings.ini");
-    return setLanguage(settings.get("language", "en-US"));
+    return setLanguage(settings.get("language", "zh-CN"));
 }
 
 const std::string& language() { return g_language; }

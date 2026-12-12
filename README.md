@@ -1,3 +1,39 @@
+# Kerosene v0.11.0-alpha 简体中文开箱即用版
+
+基于上游最新 [ACDevkit/Kerosene `v0.11.0-alpha`](https://github.com/ACDevkit/Kerosene/releases/tag/v0.11.0-alpha)（MIT License）同步构建，面向 **《GTA VI》Xbox Series v1.0.2.1** PC 兼容层（**VODKA / Doomsday / VIctory / Darner / Larp(CNF) / LarpCity / MiniXS / Nerr / Ocean Drive**），**仅限离线单机剧情模式使用**。
+
+> 搭配简体中文深度优化版 VODKA 启动器：[antisali996-dot/vodka-zh-cn](https://github.com/antisali996-dot/vodka-zh-cn)
+
+---
+
+## 一、v0.11.0-alpha 相比旧版重磅升级 & 中文版特性
+- **开箱默认简体中文（`zh-CN`）**：上游自 `0.10.0` 起已原生内置完整简体中文词库（`data/locales/zh-CN.ini`，涵盖 **100% 全部菜单/说明/通知/HUD、全武器、全载具、6,311+ 件官方衣柜服装与地标**，并在加载时自动校验 `printf` 格式符防止崩溃）。本分支将默认语言直接设为 **`zh-CN`**，首次启动无需切菜单即为全中文（仍可在「设置 → 语言」随时切回英文等全部 8 国语言）。
+- **核心新功能一览（v0.9.2 → v0.11.0-alpha）**：
+  - **伪装角色外观（Wear Their Look）**：变成任意 NPC 外观的同时保留杰森/露西亚主角身份，任务、手机、商店、切换主角全部正常且防通讯录崩溃。
+  - **1:1 完美穿搭保存/还原（Outfits 1:1）** + **修正衣柜（Checked Wardrobe）**：所有 6,311 件服装精确按男女分栏，新增 1,378 件额外配饰及主角剧情/过场套装。
+  - **任意菜单项绑定快捷键（Key Bindings）** + **记住所有开关选项（Remember Options）**。
+  - **AI 自动驾驶（Auto Drive）**：自动开车前往标记点或 1,400+ 地标。
+  - **载具改装（Vehicle Mods）**：实时自定义涂装、氮气加速、抓地力（Grip 1x–5x）、载具跳跃（Vehicle Jump）、任意车装警笛（Police Siren）与无限油量。
+  - **角色新能力**：超级跳（最高 50 m）、防布娃娃摔倒（No Ragdoll）、通缉热度清除（Heat）、6 星通缉、快速回血与防弹衣、身材调整（Body Shape）、地图全开（Reveal Map）、无限专注（Focus）。
+  - **VODKA 专属热键防冲突**：自动识别 `vodka.exe`，将默认打开热键改为 **`F4`**（避开 VODKA 自用的 `F5–F10`）。
+
+## 二、安装与升级说明（重要！）
+1. **升级 ViceHook 0.3.3（必需）**：`v0.11.0-alpha` 依赖 **ViceHook 0.3.3**（支持重载插件热键与后台手柄控制），请从官方 [ACDevkit/Kerosene v0.11.0-alpha](https://github.com/ACDevkit/Kerosene/releases/tag/v0.11.0-alpha) 或 [0x000NULL/vicehook](https://github.com/0x000NULL/vicehook/releases) 获取最新 `ViceHook.dll` 放入 `<兼容层>\mods\`。
+2. 将本仓库 Release 压缩包中的 **`mods\Kerosene.asi`** 和 **`mods\Kerosene\`** 解压复制到 `<兼容层>\mods\`（例如 `D:\GTA6\VODKA\mods\`）。
+   - **VODKA 用户注意**：`vodka.exe` 原生自动加载 `mods\ViceHook.dll`，**严禁**在 VODKA 根目录放置 `xinput1_4.dll`（会导致双重加载冲突）；老版本升级请保留原有的 `settings.ini`、`outfits.ini`、`state.ini`，并确认 `settings.ini` 中有 `language=zh-CN`。
+3. 进游戏后按 **`F4`**（VODKA / Larp / MiniXS）或 **`F7`**（VIctory）/ **`F6`**（Darner）或手柄 **`RB + 十字键左`** 打开中文菜单。
+
+## 三、从源码自行编译（Windows x64 / MSVC）
+直接双击根目录 `build.bat` 或在 VS2022 x64 命令行执行：
+```bat
+lib /nologo /machine:x64 /def:sdk\vicehook\ViceHook.def /out:build\ViceHook.lib
+cl /nologo /MP /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /D_CRT_SECURE_NO_WARNINGS /Isdk\vicehook\inc /Isrc /Fobuild\ src\*.cpp /link /LIBPATH:build ViceHook.lib user32.lib gdi32.lib /OUT:build\Kerosene.asi
+```
+
+---
+
+## Upstream README
+
 # Kerosene v0.11.0-alpha
 
 <p align="center">
